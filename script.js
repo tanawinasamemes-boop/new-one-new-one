@@ -1,6 +1,7 @@
 import Decimal from "break_infinity.js"
 
-import { rebirth, rpoints_buy, r_calctotal } from "./rebirth.js";
+import { rpoints, rebirth, rpoints_buy, r_calctotal } from "./rebirth.js";
+import { pr_points } from "./prestige.js";
 
 // VARIABLES
 export let points = new Decimal(1000000);
@@ -43,10 +44,11 @@ const adjacentNodes = {
     R3: { nodes: ["R7"], connectors: ["connector-7-2"] },
     R4: { nodes: ["P10", "R8"], connectors: ["connector-2-3", "connector-7-3"]},
     R5: { nodes: ["R6"], connectors: ["connector-7-1"]},
-    R6: { nodes: [], connectors: []},
+    R6: { nodes: ["R10"], connectors: ["connector-8-1"]},
     R7: { nodes: ["R9"], connectors: ["connector-8-2"]},
-    R8: { nodes: ["prestige"], connectors: ["connector-8-3"]},
-    prestige: { nodes: ["pr_1"], connectors: ["connector-9-3"]}
+    R8: { nodes: ["prestige"], connectors: []},
+    R9: { nodes: ["R11"], connectors: ["connector-9-2"]},
+    prestige: { nodes: ["pr_1", "pr_2"], connectors: ["connector-9-3", "connector-9-4"]}
 }
 
 export function format(num) {
@@ -119,6 +121,9 @@ function calcTotalGain() {
     if (listBoughtEl.namedItem("P12")) {
         mult = mult.times(5)
     }
+    if (document.getElementById("pr_2").classList.contains("prestige-bought")) {
+        power = power.times(1.3)
+    }
     return (gain.times(mult).times(tickspeed)).pow(power)
 }
 
@@ -127,6 +132,12 @@ setInterval(() => {
     points = points.plus(calcTotalGain().dividedBy(100))
     document.getElementById("pointsCount").textContent = format(points)
     document.getElementById("pointsPerSec").textContent = format(calcTotalGain());
+    if (rpoints.gt(0)) {
+        document.getElementById("rpointsCounter").classList.remove("hide")
+    }
+    if (pr_points.gt(0)) {
+        document.getElementById("pr_pointsCounter").classList.remove("hide")
+    }
 //    console.log(P6_level)
 }, 10);
 

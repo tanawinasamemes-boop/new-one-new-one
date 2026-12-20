@@ -3,9 +3,16 @@ import { getRebirthSaveState, loadRebirthSaveState } from "./rebirth.js";
 import { getPrestigeSaveState, loadPrestigeSaveState } from "./prestige.js";
 
 const SAVE_KEY = "incremental-game-save";
+const RESET_KEY = "incremental-game-reset-generation";
+const INITIAL_RESET_GENERATION = "initial";
 const SAVE_VERSION = 1;
 const SAVEABLE_ELEMENTS = ".tree button[id], .tree svg.connector[id], .tree svg.connector line[id]";
+let resetGeneration = localStorage.getItem(RESET_KEY) || INITIAL_RESET_GENERATION;
 let savingEnabled = true;
+
+function getResetGeneration() {
+    return localStorage.getItem(RESET_KEY) || INITIAL_RESET_GENERATION;
+}
 
 function getSaveState() {
     return {
@@ -21,6 +28,12 @@ function getSaveState() {
 }
 
 function saveCurrentState() {
+    if (getResetGeneration() !== resetGeneration) {
+        savingEnabled = false;
+        window.location.reload();
+        return;
+    }
+
     localStorage.setItem(SAVE_KEY, JSON.stringify(getSaveState()));
 }
 
@@ -86,6 +99,13 @@ function encodeSaveState(state) {
 
 loadSavedState();
 
+window.addEventListener("storage", event => {
+    if (event.key === RESET_KEY && event.newValue !== resetGeneration) {
+        savingEnabled = false;
+        window.location.reload();
+    }
+});
+
 window.setInterval(() => {
     if (savingEnabled) {
         saveCurrentState();
@@ -116,6 +136,8 @@ document.getElementById("resetSave").addEventListener("click", () => {
     }
 
     savingEnabled = false;
+    resetGeneration = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    localStorage.setItem(RESET_KEY, resetGeneration);
     localStorage.removeItem(SAVE_KEY);
     window.location.reload();
 });

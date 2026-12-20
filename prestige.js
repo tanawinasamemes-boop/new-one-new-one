@@ -50,6 +50,7 @@ export function pr_calctotal(layer) {
     if (layer === "points") {
         let mult = new Decimal(1)
         let tickspeed = new Decimal(1)
+        let pow = new Decimal(1)
         if (listBoughtEl.namedItem("pr_1")) {
             mult = mult.times(2).pow(document.getElementsByClassName("points-bought").length)                 
         }
@@ -64,6 +65,9 @@ export function pr_calctotal(layer) {
     }
     if (layer === "prestige") {
         let pr_mult = new Decimal(1)
+        if (document.getElementById("R10").classList.contains("rebirth-bought")) {
+            pr_mult = pr_mult.times(2.5)
+        }
         return pr_mult
     }
     return new Decimal(1)
@@ -73,6 +77,8 @@ export function pr_getCost(upgrade) {
     switch(upgrade) {
         case "1":
             return new Decimal(1);
+        case "2":
+            return new Decimal(3);
     }
 }
 export function pr_points_buy(upgrade) {

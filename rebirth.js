@@ -80,6 +80,9 @@ export function r_calctotal(layer) {
         if (listBoughtEl.namedItem("R9")) {
             r_mult = r_mult.times(3)
         } 
+        if (listBoughtEl.namedItem("R11")) {
+            r_mult = r_mult.times(new Decimal(Decimal.log10(rpoints)).pow(0.5))
+        }
         return pr_calctotal("rebirth").times(r_mult) 
     }
     return new Decimal(1)
@@ -130,6 +133,8 @@ export function rpoints_getCost(upgrade) {
             return new Decimal(300)
         case "9":
             return new Decimal(2000)
+        case "10":
+            return new Decimal(1.5e+7)
     }
 }
 
