@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "break_infinity.js": "https://esm.sh/break_infinity.js@2.2.0"
+            }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="prestige.js"></script>
+    <script type="module" src="save.js"></script>
+</head>
+<body>
+    <div class="stats" id="pointsCounter">
+        <div>stuff for staying motivated</div>
+        <img src="Untitled501_20261211202803.png" width="100">
+        <img src="Untitled501_20261211202747.png" width="100">
+        <div>
+         you have <span class="stats-points" id="pointsCount">0</span> points (+<span class="stats-points" id="pointsPerSec">0</span> per second)
+        </div>
+        <div class="hide" id="rpointsCounter">
+         you have <span class="stats-rebirth" id="rpointsCount">0</span> rebirth points (+<span class="stats-rebirth" id="rpointsNext">0</span>)
+        </div>
+        <div class="hide" id="pr_pointsCounter">
+         you have <span class="stats-prestige" id="pr_pointsCount">0</span> prestige points (+<span class="stats-prestige" id="pr_pointsNext">0</span>)
+        </div>
+        <div class="save-controls">
+            <button type="button" id="exportSave">Export save</button>
+            <button type="button" id="resetSave">Reset data</button>
+        </div>
+    </div>
+    <div class="tree">
+        <div class="centered">
+            <button class="points" id="P1" onclick="points_buy('1')">[1] start making points</button>
+        </div>
+        <svg class="connector" id="connector-1" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-1-1" x1="475" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-1-2" x1="475" y1="0" x2="555" y2="100" />
+        </svg>
+        <div class="row">
+            <button class="points hide" id="P2" onclick="points_buy('2')">[2] gain +1 points per second <div>cost: 5 points</div></button>
+            <button class="points hide" id="P3" onclick="points_buy('3')">[3] x2 point gain | <div>cost: 10 points</div></button>
+        </div>    
+        <svg class="connector" id="connector-2" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-2-1" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-2-2" x1="555" y1="0" x2="555" y2="100" />
+            <line class="hide" id="connector-2-3" x1="555" y1="0" x2="715" y2="100" />
+        </svg>
+        <div class="row">
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="points hide" id="P5" onclick="points_buy('5')">[5] multipler to points based on current points, capped at 1000 <div>cost: 50 points</div></button>
+            <button class="points hide" id="P4" onclick="points_buy('4')">[4] 1.5x tickspeed <div>cost: 30 points</div></button>
+            <button class="points hide" id="P10" onclick="points_buy('10')">[10] multiplier to points that slowly decay based on points<div>cost: 1000 points</div></button>
+        </div>
+        <svg class="connector hide" id="connector-3" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-3-left" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-3-right" x1="555" y1="0" x2="555" y2="100" />
+            <line class="hide" id="connector-3-3" x1="715" y1="0" x2="715" y2="100" />
+        </svg>
+        <div class="row">
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="points hide" id="P8" onclick="points_buy('8')">[8] make P5 stronger and increase it's hard cap to 30000 <div>cost: 3000 points</div></button>
+            <button class="points hide" id="P6" onclick="points_buy('6')">[6] 1.3x points multiplier per level (<span id="P6Times">0</span>/5) <div>cost: <span id="P6Cost">250</span> points</div></button>
+            <button class="points hide" id="P11" onclick="points_buy('11')">[11] boosts points by ^1.2, there are very few upgrades that do this <div>cost: 1e+8 points</div></button>
+        </div>
+        <svg class="connector" id="connector-4" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-4-1" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-4-2" x1="555" y1="0" x2="555" y2="100" />
+            <line class="hide" id="connector-4-3" x1="555" y1="0" x2="715" y2="100" />
+            <line class="hide" id="connector-4-4" x1="715" y1="0" x2="875" y2="100" />
+        </svg>
+        <div class="row">
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="rebirth-bought hide" id="rebirth" onclick="window.rebirth()">rebirth for <span id="rpointsBtnCount">0</span> rebirth points <div>requires 100000 (1e+5) points</div></button>
+            <button class="points hide" id="P7" onclick="points_buy('7')">[7] +5 points gain per second <div>cost: 650 points</div></button>
+            <button class="points hide" id="P9" onclick="points_buy('9')">[9] x3.5 points multiplier <div>cost: 15000 points</div></button> 
+            <button class="points hide" id="P12" onclick="points_buy('12')">[12] x5 points gain <div>cost: 1e+10 points</div></button>
+        </div> 
+        <svg class="connector" id="connector-5" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-5-1" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-5-2" x1="395" y1="0" x2="555" y2="100" />
+            <line class="hide" id="connector-5-3" x1="875" y1="0" x2="715" y2="100" />
+        </svg>
+        <div class="row">
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="rebirth hide" id="R1" onclick="rpoints_buy('1')">[1] 1.65x tickspeed every level (<span id="R1_btn_level">0</span>/10)<div>cost: <span id="R1_cost">0.1</span> points</div></button>
+            <button class="rebirth hide" id="R2" onclick="rpoints_buy('2')">[2] 2x rebirth points <div>cost: 2 rebirth points</div></button>
+            <button class="points hide" id="P13" onclick="points_buy('13')">[13] points [10] has longer lifespan and is slightly stronger <div>cost: 1e+15 points</div></button>
+        </div>
+        <svg class="connector" id="connector-6" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-6-1" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-6-2" x1="555" y1="0" x2="555" y2="100" />
+            <line class="hide" id="connector-6-3" x1="395" y1="0" x2="235" y2="100" />
+        </svg>   
+        <div class="row">
+            <button class="rebirth hide" id="R5" onclick="rpoints_buy('5')">[5] boost to points based on rebirth points <div>cost: 30 rebirth points</div></button>
+            <button class="rebirth hide" id="R3" onclick="rpoints_buy('3')">[3] 1.25x points multiplier per point upgrade <div>cost: 5 rebirth points</div></button>
+            <button class="rebirth hide" id="R4" onclick="rpoints_buy('4')">[4] expand points tree <div>cost: 10 rebirth points</div></button>
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+        </div>
+        <svg class="connector" id="connector-7" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-7-1" x1="235" y1="0" x2="235" y2="100" />
+            <line class="hide" id="connector-7-2" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-7-3" x1="555" y1="0" x2="555" y2="100" />
+        </svg> 
+        <div class="row">
+            <button class="rebirth hide" id="R6" onclick="rpoints_buy('6')">[6] enhance rebirth upgrade [5] <div>cost: 50 rebirth points</div></button>
+            <button class="rebirth hide" id="R7" onclick="rpoints_buy('7')">[7] 1.8x points and 1.35x rebirth points per level (<span id="R7_btn_level">0</span>/7) <div>cost: <span id="R7_cost">30</span> rebirth points</div></button>
+            <button class="rebirth hide" id="R8" onclick="rpoints_buy('8')">[8] points [8] is kept on rebirth and increase it's strength <div>cost: 300 rebirth points</div></button>
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+        </div>
+        <svg class="connector" id="connector-8" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-8-1" x1="235" y1="0" x2="235" y2="100" />
+            <line class="hide" id="connector-8-2" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-8-3" x1="555" y1="0" x2="555" y2="100" />
+        </svg> 
+        <div class="row">
+            <button class="rebirth hide" id="R10" onclick="rpoints_buy('10')">[6] enhance rebirth upgrade [5] <div>cost: 50 rebirth points</div></button>
+            <button class="rebirth hide" id="R9" onclick="rpoints_buy('9')">[9] 10x points, 3x rebirth points <div>cost: 2000 rebirth points</div></button> 
+            <button class="prestige-bought hide" id="prestige" onclick="prestige()">prestige for <span id="pr_pointsBtnCount"></span> prestige points <div>requires 1e+5 rebirth points</div></button>
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+        </div>
+        <svg class="connector" id="connector-9" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-9-1" x1="235" y1="0" x2="235" y2="100" />
+            <line class="hide" id="connector-9-2" x1="395" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-9-3" x1="555" y1="0" x2="555" y2="100" />
+            <line class="hide" id="connector-9-4" x1="715" y1="0" x2="715" y2="100" />
+        </svg>  
+        <div class="row">
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="prestige hide" id="pr_1" onclick="pr_points_buy('1')">2x point every point upgrade, 1.3x rebirth point every point upgrade <div>cost: 1 prestige point</div></button>
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+        </div>
+</body>  
+</html>

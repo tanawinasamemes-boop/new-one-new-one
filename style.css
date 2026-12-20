@@ -1,0 +1,174 @@
+@import url('https://googleapis.com');
+
+.points {
+    border: 2px solid #000;
+    background: inherit;
+    background-color: #358cff;
+    color: #000000;
+    cursor: pointer;
+    font-size: 15px;
+    justify-content: center;
+    border-radius: 10%;
+    width: 150px;
+    height: 100px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.points-bought {
+    border: 2px solid #358cff;
+    background: inherit;
+    background-color: #000000;
+    color: #358cff;
+    cursor: pointer;
+    font-size: 15px;
+    justify-content: center;
+    border-radius: 10%;
+    width: 150px;
+    height: 100px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 
+    0 0 10px #358cff,
+    0 0 20px #358cff,
+    0 0 40px #358cff;
+}
+
+.rebirth {
+    border: 2px solid #000;
+    background: inherit;
+    background-color: #35ffab;
+    color: #000000;
+    cursor: pointer;
+    font-size: 15px;
+    justify-content: center;
+    border-radius: 10%;
+    width: 150px;
+    height: 100px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.rebirth-bought {
+    border: 2px solid #35ffab;
+    background: inherit;
+    background-color: #000000;
+    color: #35ffab;
+    cursor: pointer;
+    font-size: 15px;
+    justify-content: center;
+    border-radius: 10%;
+    width: 150px;
+    height: 100px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow:
+    0 0 10px #35ffab,
+    0 0 20px #35ffab,
+    0 0 40px #35ffab;
+}
+
+.prestige {
+    border: 2px solid #000;
+    background: inherit;
+    background-color: #ebff35;
+    color: #000000;
+    cursor: pointer;
+    font-size: 15px;
+    justify-content: center;
+    border-radius: 10%;
+    width: 150px;
+    height: 100px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.prestige-bought {
+    border: 2px solid #ebff35;
+    background: inherit;
+    background-color: #000000;
+    color: #ebff35;
+    cursor: pointer;
+    font-size: 15px;
+    justify-content: center;
+    border-radius: 10%;
+    width: 150px;
+    height: 100px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow:
+    0 0 10px #ebff35,
+    0 0 20px #ebff35,
+    0 0 40px #ebff35;
+}
+
+.tree {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.centered {
+    display: flex;
+    justify-content: center;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.hide {
+    visibility: hidden;
+}
+
+.connector {
+    width: 950px;
+    height: 50px;
+    max-width: none;
+    margin: 0 auto;
+}
+
+.connector line {
+    stroke: #363636;
+    stroke-width: 10;
+}
+
+.stats {
+    position: fixed;
+    flex-direction: column;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.stats-points {
+    color:#358cff
+}
+
+.stats-rebirth {
+    color:#35ffab
+}
+
+.stats-prestige {
+    color:#ebff35
+}
+
+.save-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.save-controls button {
+    cursor: pointer;
+    padding: 4px 8px;
+}
