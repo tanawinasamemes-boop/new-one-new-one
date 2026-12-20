@@ -3,7 +3,7 @@ import Decimal from "break_infinity.js"
 import { rebirth, rpoints_buy, r_calctotal } from "./rebirth.js";
 
 // VARIABLES
-export let points = new Decimal(1000000);
+export let points = new Decimal(0);
 
 // REBUYABLE UPGRADES
 let P6_level = new Decimal(0);
