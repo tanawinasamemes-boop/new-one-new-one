@@ -2,7 +2,7 @@ import Decimal from "break_infinity.js"
 import { points, reset_points, reveal, format, P6_reset } from "./script.js";
 import { pr_calctotal } from "./prestige.js";
 
-export let rpoints = new Decimal(110000);
+export let rpoints = new Decimal(0);
 export let R8_bought = false;
 
 // REBUYABLES
