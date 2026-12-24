@@ -1,10 +1,12 @@
-import Decimal from "break_infinity.js"
+import Decimal from "break_infinity.js" 
 
+import { a_buy } from "./automation.js";
 import { rpoints, rebirth, rpoints_buy, r_calctotal } from "./rebirth.js";
 import { pr_points } from "./prestige.js";
+import { transcend } from "./transcend.js";
 
 // VARIABLES
-export let points = new Decimal(1000000);
+export let points = new Decimal(0);
 
 // REBUYABLE UPGRADES
 let P6_level = new Decimal(0);
@@ -26,6 +28,7 @@ export function loadPointSaveState(state) {
 }
 
 const adjacentNodes = {
+    A1: { nodes: ["A2"], connectors: ["connector-2-4"] },
     P1: { nodes: ["P2", "P3"], connectors: ["connector-1-1", "connector-1-2", "connector-1-3"] },
     P2: { nodes: ["P5"], connectors: ["connector-2-1"] },
     P3: { nodes: ["P4"], connectors: ["connector-2-2"] },
@@ -48,7 +51,15 @@ const adjacentNodes = {
     R7: { nodes: ["R9"], connectors: ["connector-8-2"]},
     R8: { nodes: ["prestige"], connectors: []},
     R9: { nodes: ["R11"], connectors: ["connector-9-2"]},
-    prestige: { nodes: ["pr_1", "pr_2"], connectors: ["connector-9-3", "connector-9-4"]}
+    R10: { nodes: ["R12"], connectors: ["connector-9-1"]},
+    R11: { nodes: ["R13"], connectors: ["connector-10-2"]},
+    prestige: { nodes: ["pr_1", "pr_2", "A1"], connectors: ["connector-9-3", "connector-9-4"]},
+    pr_1: { nodes: ["pr_3"], connectors: ["connector-10-3"]},
+    pr_2: { nodes: ["pr_4"], connectors: ["connector-10-4"]},
+    pr_3: { nodes: ["pr_5"], connectors: ["connector-11-3"]},
+    pr_4: { nodes: ["pr_6"], connectors: ["connector-11-4"]},
+    pr_5: { nodes: ["pr_7"], connectors: ["connector-12-3"]},
+    pr_7: { nodes: ["transcend"], connectors: [""]},
 }
 
 export function format(num) {
@@ -69,7 +80,7 @@ export function reset_points() {
     points = new Decimal(0);
 }
 
-function calcTotalGain() {
+export function calcTotalGain() { 
 //    console.log(r_calctotal(points))
     let listBoughtEl = document.getElementsByClassName("points-bought");
     let gain = new Decimal(0)
@@ -124,7 +135,7 @@ function calcTotalGain() {
     if (document.getElementById("pr_2").classList.contains("prestige-bought")) {
         power = power.times(1.3)
     }
-    return (gain.times(mult).times(tickspeed)).pow(power)
+    return (document.getElementById("R13").classList.contains("rebirth-bought")) ? (gain.times(mult).times(tickspeed.pow(3))).pow(power) : (gain.times(mult).times(tickspeed)).pow(power)
 }
 
 // POINTS LOOP
@@ -138,14 +149,14 @@ setInterval(() => {
     if (pr_points.gt(0)) {
         document.getElementById("pr_pointsCounter").classList.remove("hide")
     }
-//    console.log(P6_level)
+console.log(new Decimal(Decimal.log10(pr_points)).pow(0.4))
 }, 10);
 
 setInterval(() => {
     document.getElementById("P6Times").textContent = P6_level
     document.getElementById("P6Cost").textContent = new Decimal(250).times((P6_level.plus(1)).pow(new Decimal(1.5))).toFixed(0);
 //    console.log((P6_level))
-//    console.log((new Decimal(1.3).pow(P6_level)))
+    console.log(document.getElementsByClassName("points-bought").length)
 })
 function points_getCost(upgrade) {
     switch(upgrade) {
@@ -178,31 +189,35 @@ function points_getCost(upgrade) {
     }
 }
 
-function points_buy(upgrade) {
+export function points_buy(upgrade) {
     let upgradeEl = document.getElementById("P" + upgrade)
-    console.log("P" + upgrade)
-    console.log((P6_level))
-    console.log((P6_level instanceof Decimal))
-    const cost = points_getCost(upgrade)
-    if (points.gte(cost) && (!upgradeEl.classList.contains("points-bought"))) {
-        if (("P" + upgrade) == "P6") {
-            P6_level = P6_level.plus(1)
+    if (!upgradeEl.classList.contains("hide")) {
+        console.log("P" + upgrade)
+        console.log((P6_level))
+        console.log((P6_level instanceof Decimal))
+        const cost = points_getCost(upgrade)
+        if (points.gte(cost) && (!upgradeEl.classList.contains("points-bought"))) {
+            if (("P" + upgrade) == "P6") {
+                P6_level = P6_level.plus(1)
+                points = points.minus(cost);
+                reveal("P" + upgrade)
+                if (P6_level.gte(5)) {
+                    upgradeEl.classList.replace("points", "points-bought");
+                }
+            } else {
             points = points.minus(cost);
+            upgradeEl.classList.replace("points", "points-bought");
             reveal("P" + upgrade)
-            if (P6_level.gte(5)) {
-                upgradeEl.classList.replace("points", "points-bought");
             }
-        } else {
-        points = points.minus(cost);
-        upgradeEl.classList.replace("points", "points-bought");
-        reveal("P" + upgrade)
         }
     }
 }
 
 window.points_buy = points_buy;
+window.a_buy = a_buy;
 window.rpoints_buy = rpoints_buy;
 window.rebirth = rebirth;
+window.transcend = transcend;
 
 
 

@@ -1,6 +1,8 @@
 import { getPointSaveState, loadPointSaveState } from "./script.js";
 import { getRebirthSaveState, loadRebirthSaveState } from "./rebirth.js";
 import { getPrestigeSaveState, loadPrestigeSaveState } from "./prestige.js";
+import { getTranscendSaveState, loadTranscendSaveState } from "./transcend.js";
+import { getAutomationSaveState, loadAutomationSaveState } from "./automation.js";
 
 const SAVE_KEY = "incremental-game-save";
 const RESET_KEY = "incremental-game-reset-generation";
@@ -20,6 +22,8 @@ function getSaveState() {
         points: getPointSaveState(),
         rebirth: getRebirthSaveState(),
         prestige: getPrestigeSaveState(),
+        transcend: getTranscendSaveState(),
+        automation: getAutomationSaveState(),
         elements: Array.from(document.querySelectorAll(SAVEABLE_ELEMENTS), element => ({
             id: element.id,
             className: element.getAttribute("class") || ""
@@ -48,6 +52,10 @@ function isValidSaveState(state) {
         state.rebirth && isDecimalString(state.rebirth.rpoints) &&
         isDecimalString(state.rebirth.R1_level) && isDecimalString(state.rebirth.R7_level) &&
         state.prestige && isDecimalString(state.prestige.pr_points) &&
+        (state.prestige.pr_4_level === undefined || isDecimalString(state.prestige.pr_4_level)) &&
+        state.transcend && isDecimalString(state.transcend.t_points) &&
+        (state.automation === undefined ||
+            (state.automation && isDecimalString(state.automation.auto_rebirth_at_x_times_gain))) &&
         Array.isArray(state.elements) &&
         state.elements.every(element =>
             element &&
@@ -82,6 +90,9 @@ function loadSavedState() {
     loadPointSaveState(state.points);
     loadRebirthSaveState(state.rebirth);
     loadPrestigeSaveState(state.prestige);
+    if (state.automation) {
+        loadAutomationSaveState(state.automation);
+    }
     for (const savedElement of state.elements) {
         const element = document.getElementById(savedElement.id);
         if (element && element.closest(".tree")) {

@@ -1,8 +1,8 @@
 import Decimal from "break_infinity.js"
 import { points, reset_points, reveal, format, P6_reset } from "./script.js";
-import { pr_calctotal } from "./prestige.js";
+import { pr_calctotal, pr_points } from "./prestige.js";
 
-export let rpoints = new Decimal(110000);
+export let rpoints = new Decimal(0);
 export let R8_bought = false;
 
 // REBUYABLES
@@ -67,7 +67,10 @@ export function r_calctotal(layer) {
         if (listBoughtEl.namedItem("R9")) {
             mult = mult.times(10)
         }
-        return pr_calctotal("points").times(mult).times(tickspeed) 
+        if (listBoughtEl.namedItem("R12")) {
+            mult = mult.times(1e+10)
+        }   
+    return (document.getElementById("R13").classList.contains("rebirth-bought")) ? pr_calctotal("points").times(mult).times(tickspeed.pow(3)) : pr_calctotal("points").times(mult).times(tickspeed)
     }
     if (layer === "rebirth") {
         let r_mult = new Decimal(1)
@@ -89,9 +92,9 @@ export function r_calctotal(layer) {
 }
 
 export function rebirth() {
-    if (points.gte(1e+5)) {
+    if (points.gte(1e+5) && (!document.getElementById("rebirth").classList.contains("hide"))) {
         let listBoughtEl = document.querySelectorAll(".points-bought")
-        rpoints = rpoints.plus(points.dividedBy(1e5).pow(0.25).times(r_calctotal("rebirth")))
+        rpoints = document.getElementById("pr_3").classList.contains("prestige-bought") ? rpoints.plus(points.dividedBy(1e5).pow(0.4).times(r_calctotal("rebirth"))) : rpoints.plus(points.dividedBy(1e5).pow(0.25).times(r_calctotal("rebirth")))
         document.getElementById("rpointsCounter").classList.remove("hide")
         console.log(listBoughtEl)
         P6_reset()
@@ -109,8 +112,8 @@ export function rebirth() {
 
 setInterval(() => {
     document.getElementById("rpointsCount").textContent = format(rpoints)
-    document.getElementById("rpointsBtnCount").textContent = (points.gte(100000)) ? format(points.dividedBy(1e5).pow(0.25).times(r_calctotal("rebirth"))) : 0.00
-    document.getElementById("rpointsNext").textContent = (points.gte(100000)) ? format(points.dividedBy(1e5).pow(0.25).times(r_calctotal("rebirth"))) : 0.00
+    document.getElementById("rpointsBtnCount").textContent = (points.gte(100000)) ? format(document.getElementById("pr_3").classList.contains("prestige-bought") ? points.dividedBy(1e5).pow(0.4).times(r_calctotal("rebirth")) : points.dividedBy(1e5).pow(0.25).times(r_calctotal("rebirth"))) : 0.00
+    document.getElementById("rpointsNext").textContent = (points.gte(100000)) ? format(document.getElementById("pr_3").classList.contains("prestige-bought") ? points.dividedBy(1e5).pow(0.4).times(r_calctotal("rebirth")) : points.dividedBy(1e5).pow(0.25).times(r_calctotal("rebirth"))) : 0.00
 }, 10);
 
 export function rpoints_getCost(upgrade) {
@@ -135,13 +138,19 @@ export function rpoints_getCost(upgrade) {
             return new Decimal(2000)
         case "10":
             return new Decimal(1.5e+7)
+        case "11":
+            return new Decimal(1e+9)
+        case "12":
+            return new Decimal(1e+12)
+        case "13":
+            return new Decimal(1e+30)
     }
 }
 
 export function rpoints_buy(upgrade) {
     let upgradeEl = document.getElementById("R" + upgrade)
     const cost = rpoints_getCost(upgrade)
-    if (rpoints.gte(cost) && (!upgradeEl.classList.contains("rebirth-bought"))) {
+    if (rpoints.gte(cost) && (!upgradeEl.classList.contains("rebirth-bought")) && (!upgradeEl.classList.contains("hide"))) {
         if (("R" + upgrade) == "R1") {
             R1_level = R1_level.plus(1)
             console.log(R1_level)
