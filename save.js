@@ -53,9 +53,11 @@ function isValidSaveState(state) {
         isDecimalString(state.rebirth.R1_level) && isDecimalString(state.rebirth.R7_level) &&
         state.prestige && isDecimalString(state.prestige.pr_points) &&
         (state.prestige.pr_4_level === undefined || isDecimalString(state.prestige.pr_4_level)) &&
-        state.transcend && isDecimalString(state.transcend.t_points) &&
-        (state.automation === undefined ||
-            (state.automation && isDecimalString(state.automation.auto_rebirth_at_x_times_gain))) &&
+        (state.transcend === undefined ||
+            (state.transcend && isDecimalString(state.transcend.t_points) &&
+                (state.transcend.t_1_level === undefined || isDecimalString(state.transcend.t_1_level)) &&
+                (state.transcend.xp === undefined || isDecimalString(state.transcend.xp)) &&
+                (state.transcend.xp_level === undefined || isDecimalString(state.transcend.xp_level)))) &&
         Array.isArray(state.elements) &&
         state.elements.every(element =>
             element &&
@@ -90,8 +92,14 @@ function loadSavedState() {
     loadPointSaveState(state.points);
     loadRebirthSaveState(state.rebirth);
     loadPrestigeSaveState(state.prestige);
-    if (state.automation) {
+    if (state.transcend) {
+        loadTranscendSaveState(state.transcend);
+    }
+    if (state.automation && isDecimalString(state.automation.auto_rebirth_at_x_times_gain)) {
         loadAutomationSaveState(state.automation);
+    } else if (state.automation !== undefined) {
+        loadAutomationSaveState({ auto_rebirth_at_x_times_gain: "1" });
+        console.error("Saved auto-rebirth threshold is invalid; using its default value.");
     }
     for (const savedElement of state.elements) {
         const element = document.getElementById(savedElement.id);
@@ -106,6 +114,20 @@ function encodeSaveState(state) {
         .replace(/\+/g, "-")
         .replace(/\//g, "_")
         .replace(/=+$/, "");
+}
+
+function decodeSaveState(saveString) {
+    const base64 = saveString.trim().replace(/-/g, "+").replace(/_/g, "/");
+    const paddedBase64 = base64 + "=".repeat((4 - base64.length % 4) % 4);
+    const binary = atob(paddedBase64);
+    const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+    const state = JSON.parse(new TextDecoder().decode(bytes));
+
+    if (!isValidSaveState(state)) {
+        throw new Error("Save data is invalid or uses an unsupported version.");
+    }
+
+    return state;
 }
 
 loadSavedState();
@@ -129,8 +151,38 @@ window.addEventListener("pagehide", () => {
     }
 });
 
+window.addEventListener("beforeunload", () => {
+    if (savingEnabled) {
+        saveCurrentState();
+    }
+});
+
 document.getElementById("exportSave").addEventListener("click", () => {
     window.prompt("Copy your save string:", encodeSaveState(getSaveState()));
+});
+
+document.getElementById("importSave").addEventListener("click", () => {
+    const saveString = window.prompt("Paste your save string:");
+    if (saveString === null) {
+        return;
+    }
+
+    let importedState;
+    try {
+        importedState = decodeSaveState(saveString);
+    } catch (error) {
+        console.error("Could not import the saved game data.", error);
+        window.alert("Could not import save. Check that the save string is complete and supported.");
+        return;
+    }
+
+    if (!window.confirm("Importing this save will replace your current progress. Continue?")) {
+        return;
+    }
+
+    savingEnabled = false;
+    localStorage.setItem(SAVE_KEY, JSON.stringify(importedState));
+    window.location.reload();
 });
 
 document.getElementById("resetSave").addEventListener("click", () => {

@@ -1,9 +1,10 @@
 import Decimal from "break_infinity.js"  
-import { points, points_buy, reveal } from "./script.js"
+import { points, points_buy } from "./script.js"
 import { rpoints, rpoints_buy, r_calctotal } from "./rebirth.js"
 import { pr_points_buy  } from "./prestige.js"
+import { reveal } from "./reveal.js"
 
-let auto_rebirth_at_x_times_gain = new Decimal(0)
+let auto_rebirth_at_x_times_gain = new Decimal(1)
 
 export function getAutomationSaveState() {
     return {
@@ -18,17 +19,23 @@ export function loadAutomationSaveState(state) {
 export function a_buy(upgrade) {
     switch(upgrade) {
         case "1":
-            if (points.gte(1e+25)) {
+            if (points.gte(1)) {
                 document.getElementById("A1").classList.replace("automation", "automation-bought")
                 reveal("A1")
             }
             break;
         case "2":
-            if (rpoints.gte(1e+50)) {
+            if (rpoints.gte(1)) {
                 document.getElementById("A2").classList.replace("automation", "automation-bought") 
             }
             if (document.getElementById("A2").classList.contains("automation-bought")) {
-                auto_rebirth_at_x_times_gain = new Decimal(window.prompt("rebirth at x times current rebirth points:"))
+                const threshold = window.prompt("rebirth at x times current rebirth points:")
+                if (threshold !== null && /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(threshold.trim())) {
+                    auto_rebirth_at_x_times_gain = new Decimal(threshold.trim())
+                } else if (threshold !== null) {
+                    auto_rebirth_at_x_times_gain = new Decimal(1)
+                    window.alert("Enter a valid number for the auto-rebirth threshold.")
+                }
             }
             break;
     }

@@ -1,8 +1,10 @@
 import Decimal from "break_infinity.js"
-import { points, reset_points, format, P6_reset, reveal, calcTotalGain } from "./script.js";
+import { points, reset_points, format, P6_reset, calcTotalGain } from "./script.js";
 import { rpoints, rebirth, rpoints_buy, r_calctotal, reset_rpoints, rpoints_reset_rebuyables } from "./rebirth.js";
+import { t_calcTotal } from "./transcend.js";
+import { reveal } from "./reveal.js";
 
-export let pr_points = new Decimal("0")
+export let pr_points = new Decimal("8000")
 
 export let pr_4_level = new Decimal("0")
 
@@ -18,10 +20,14 @@ export function loadPrestigeSaveState(state) {
     pr_4_level = new Decimal(state.pr_4_level === undefined ? "0" : state.pr_4_level)
 }
 
+export function pr_points_formula() {
+    return (Decimal.max(1, new Decimal(Decimal.log10(rpoints)).dividedBy(2).pow(0.7).minus(1).times(pr_calctotal("prestige")).pow(document.getElementById("R15").classList.contains("rebirth-bought") ? 1.1 : 1)))
+}
+
 export function pr_reset() {
     let listBoughtEl = document.querySelectorAll(".points-bought")
     let r_listBoughtEl = document.querySelectorAll(".rebirth-bought")
-    pr_points = pr_points.plus(Decimal.max(1, new Decimal(Decimal.log10(rpoints)).dividedBy(2).pow(0.7).minus(1).times(pr_calctotal("prestige"))))
+    pr_points = pr_points.plus(pr_points_formula())
     reveal("prestige")
     document.getElementById("pr_pointsCounter").classList.remove("hide")
     console.log(listBoughtEl)
@@ -96,7 +102,7 @@ export function pr_calctotal(layer) {
         if (listBoughtEl.namedItem("pr_6")) {
             tickspeed = tickspeed.times(new Decimal(1.1).pow((new Decimal.min(1500, pr_points)).times(0.1)))
         }
-        return (document.getElementById("R13").classList.contains("rebirth-bought")) ? mult.times(tickspeed.pow(3)) : mult.times(tickspeed)
+        return (document.getElementById("R13").classList.contains("rebirth-bought")) ? mult.times(t_calcTotal("points")).times(tickspeed.pow(3)) : mult.times(t_calcTotal("points")).times(tickspeed)
     }
     if (layer === "rebirth") {
         let r_mult = new Decimal(1)
@@ -106,7 +112,7 @@ export function pr_calctotal(layer) {
         if (listBoughtEl.namedItem("pr_5")) {
             r_mult = r_mult.times(new Decimal(Decimal.log10(calcTotalGain())).dividedBy(1.5))
         }
-        return r_mult
+        return t_calcTotal("rebirth").times(r_mult)
     }
     if (layer === "prestige") {
         let pr_mult = new Decimal(1)
@@ -119,7 +125,13 @@ export function pr_calctotal(layer) {
         if (listBoughtEl.namedItem("pr_7")) {
             pr_mult = pr_mult.times(new Decimal(Decimal.log10(pr_points)).pow(1.25))
         }
-        return pr_mult
+        if (document.getElementById("R14").classList.contains("rebirth-bought")) {
+            pr_mult = pr_mult.times(2)
+        }
+        if (listBoughtEl.namedItem("pr_8")) {
+            pr_mult = pr_mult.times(2)
+        }
+        return t_calcTotal("prestige").times(pr_mult)
     }
     return new Decimal(1)
 }
@@ -140,6 +152,8 @@ export function pr_getCost(upgrade) {
             return new Decimal(120)
         case "7":
             return new Decimal(400)
+        case "8":
+            return new Decimal(15000)
     }
 }
 export function pr_points_buy(upgrade) {
@@ -163,8 +177,8 @@ export function pr_points_buy(upgrade) {
 
 setInterval(() => {
     document.getElementById("pr_pointsCount").textContent = format(pr_points)
-    document.getElementById("pr_pointsBtnCount").textContent = (rpoints.gte(100000)) ? format(Decimal.max(1, new Decimal(Decimal.log10(rpoints)).dividedBy(2).pow(0.7).minus(1).times(pr_calctotal("prestige")))) : 0.00
-    document.getElementById("pr_pointsNext").textContent = (rpoints.gte(100000)) ? format(Decimal.max(1, new Decimal(Decimal.log10(rpoints)).dividedBy(2).pow(0.7).minus(1).times(pr_calctotal("prestige")))) : 0.00
+    document.getElementById("pr_pointsBtnCount").textContent = (rpoints.gte(100000)) ? format(pr_points_formula()) : 0.00
+    document.getElementById("pr_pointsNext").textContent = (rpoints.gte(100000)) ? format(pr_points_formula()) : 0.00
 //    console.log(format(Decimal.max(1, new Decimal(Decimal.log10(rpoints)).dividedBy(2).pow(0.7).minus(1).times(pr_calctotal("prestige")))))
 
     document.getElementById("pr_4_btn_level").textContent = pr_4_level
