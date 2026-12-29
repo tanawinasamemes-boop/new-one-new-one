@@ -1,6 +1,6 @@
 import Decimal from "break_infinity.js"
 import { points, reset_points, format, P6_reset, calcTotalGain } from "./script.js";
-import { rpoints, rebirth, rpoints_buy, r_calctotal, reset_rpoints, rpoints_reset_rebuyables } from "./rebirth.js";
+import { rpoints, rebirth, rpoints_buy, r_calctotal, reset_rpoints, rpoints_reset_rebuyables, r_reset } from "./rebirth.js";
 import { t_calcTotal } from "./transcend.js";
 import { reveal } from "./reveal.js";
 
@@ -39,12 +39,8 @@ export function pr_reset() {
     for (const connectorId of ["connector-2-3", "connector-3-3", "connector-4-4", "connector-5-3"]) {
         document.getElementById(connectorId).classList.add("hide")
     }
-    for (let i = 0; i < listBoughtEl.length; i++) {
-        listBoughtEl[i].classList.replace("points-bought", 'points')
-    }
-    for (let i = 0; i < r_listBoughtEl.length; i++) {
-        r_listBoughtEl[i].classList.replace("rebirth-bought", 'rebirth')
-    }
+    listBoughtEl.forEach(upgrade => document.getElementById(upgrade.id).classList.replace("points-bought", "points"))
+    r_listBoughtEl.forEach(upgrade => document.getElementById(upgrade.id).classList.replace("rebirth-bought", "rebirth"))
     if (document.getElementById("R8").classList.contains("rebirth-bought")) {
         document.getElementById("P5").classList.replace("points", "points-bought")
         document.getElementById("P8").classList.replace("points", "points-bought")

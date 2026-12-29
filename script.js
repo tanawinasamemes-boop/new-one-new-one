@@ -148,7 +148,6 @@ function points_getCost(upgrade) {
 export function points_buy(upgrade) {
     let upgradeEl = document.getElementById("P" + upgrade)
     if (!upgradeEl.classList.contains("hide")) {
-        console.log("P" + upgrade)
         console.log((P6_level))
         console.log((P6_level instanceof Decimal))
         const cost = points_getCost(upgrade)

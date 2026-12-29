@@ -1,5 +1,6 @@
 export const adjacentNodes = {
     A1: { nodes: ["A2"], connectors: ["connector-2-4"] },
+    A2: { nodes: ["A3"], connectors: ["connector-3-4"] },
     P1: { nodes: ["P2", "P3"], connectors: ["connector-1-1", "connector-1-2", "connector-1-3"] },
     P2: { nodes: ["P5"], connectors: ["connector-2-1"] },
     P3: { nodes: ["P4"], connectors: ["connector-2-2"] },
@@ -38,7 +39,7 @@ export const adjacentNodes = {
     transcend: { nodes: ["t_1", "t_2"], connectors: ["connector-13-3", "connector-13-4"]},
     t_1: { nodes: ["t_4"], connectors: ["connector-14-4"]},
     t_2: { nodes: ["t_3"], connectors: ["connector-14-3"]},
-    t_3: { nodes: ["xp"], connectors: []}
+    t_3: { nodes: ["xp", "t_5"], connectors: ["connector-15-3"]}
 }
 
 export function reveal(nodeId) {

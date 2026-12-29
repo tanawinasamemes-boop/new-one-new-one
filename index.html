@@ -63,12 +63,13 @@
             <button class="points hide" id="P10" onclick="points_buy('10')">[10] multiplier to points that slowly decay based on points<div>cost: 1000 points</div></button>
         </div>
         <svg class="connector hide" id="connector-3" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-3-4" x1="235" y1="0" x2="235" y2="100" />
             <line class="hide" id="connector-3-left" x1="395" y1="0" x2="395" y2="100" />
             <line class="hide" id="connector-3-right" x1="555" y1="0" x2="555" y2="100" />
             <line class="hide" id="connector-3-3" x1="715" y1="0" x2="715" y2="100" />
         </svg>
         <div class="row">
-            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="automation hide" id="A3" onclick="a_buy('3')">auto prestige (click to configure) and buy prestige upgrades <div>requiers: 1e+6 prestige points</div></button>
             <button class="points hide" id="P8" onclick="points_buy('8')">[8] make P5 stronger and increase it's hard cap to 30000 <div>cost: 3000 points</div></button>
             <button class="points hide" id="P6" onclick="points_buy('6')">[6] 1.3x points multiplier per level (<span id="P6Times">0</span>/5) <div>cost: <span id="P6Cost">250</span> points</div></button>
             <button class="points hide" id="P11" onclick="points_buy('11')">[11] boosts points by ^1.2, there are very few upgrades that do this <div>cost: 1e+8 points</div></button>
@@ -201,6 +202,18 @@
             <button class="xp hide" id="xp" onclick="get_xp()">[xp] click for +<span id="xp_gain">0</span> xp<div>current level: <span id="level">0</span> (<span id="xp_current">0</span>/<span id="xp_req">0</span>)</div></button>
             <button class="transcend hide" id="t_3" onclick="t_points_buy('3')">[3] unlock an xp button, will be explained more in button <div>cost: 25 transcend points</div></button>
             <button class="transcend hide" id="t_4" onclick="t_points_buy('4')">[4] +3 xp per click <div>cost: 100 transcend points</div></button>
+        </div>
+        <svg class="connector" id="connector-15" viewBox="0 0 950 100" height="50" preserveAspectRatio="none">
+            <line class="hide" id="connector-15-1" x1="235" y1="0" x2="235" y2="100" />
+            <line class="hide" id="connector-15-2" x1="555" y1="0" x2="395" y2="100" />
+            <line class="hide" id="connector-15-3" x1="555" y1="0" x2="555" y2="100" />
+            <line class="hide" id="connector-15-4" x1="715" y1="0" x2="715" y2="100" />
+        </svg>
+        <div class="row">
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
+            <button class="xp hide" id="xp" onclick="get_xp()">[xp] click for +<span id="xp_gain">0</span> xp<div>current level: <span id="level">0</span> (<span id="xp_current">0</span>/<span id="xp_req">0</span>)</div></button>
+            <button class="transcend hide" id="t_5" onclick="t_points_buy('5')">[5] unlock 2 more point upgrades and 3 more prestige upgs <div>cost: 400 transcend points</div></button>
+            <button class="points hide">occupies space <div>cost: 9.99e+9999 points</div></button>
         </div>
 </body>  
 </html>

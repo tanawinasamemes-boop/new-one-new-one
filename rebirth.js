@@ -10,20 +10,20 @@ export let R8_bought = false;
 let R1_level = new Decimal(0)
 let R7_level = new Decimal(0)
 
-export function rpoints_op(amount, type) {
-    if (type == add) {
-        rpoints.plus(amount)
-    }
-    if (type == subtract) {
-        rpoints.minus(amount)
-    }
-    if (type == reset) {
-        rpoints = new Decimal(0)
-    }
+export function r_reset() {
+    let listBoughtEl = document.querySelectorAll(".points-bought")
+    document.getElementById("rpointsCounter").classList.remove("hide")
+    console.log(listBoughtEl)
+    P6_reset()
+    reveal("rebirth")
+    listBoughtEl.forEach(upgrade => document.getElementById(upgrade.id).classList.replace("points-bought", "points"))
+    reset_points()
 }
 
 export function reset_rpoints() {
     rpoints = new Decimal(0)
+    R1_level = new Decimal(0)
+    R7_level = new Decimal(0)
 }
 export function rpoints_reset_rebuyables() {
     R1_level = new Decimal(0)
@@ -105,21 +105,12 @@ export function rpoints_formula() {
 
 export function rebirth() {
     if (points.gte(1e+5) && (!document.getElementById("rebirth").classList.contains("hide"))) {
-        let listBoughtEl = document.querySelectorAll(".points-bought")
-//        rpoints = document.getElementById("pr_3").classList.contains("prestige-bought") ? rpoints.plus((points.dividedBy(1e5).pow(0.4).times(r_calctotal("rebirth"))).pow(document.getElementById("pr_8").classList.contains("prestige-bought") ? new Decimal(1.3) : new Decimal(1))) : rpoints.plus((points.dividedBy(1e5).pow(0.25).times(r_calctotal("rebirth"))).pow(document.getElementById("pr_8").classList.contains("prestige-bought") ? new Decimal(1.3) : new Decimal(1)))
         rpoints = rpoints.plus(rpoints_formula())
-        document.getElementById("rpointsCounter").classList.remove("hide")
-        console.log(listBoughtEl)
-        P6_reset()
-        reveal("rebirth")
-        for (let i = 0; i < listBoughtEl.length; i++) {
-            listBoughtEl[i].classList.replace("points-bought", 'points')
-        }
+        r_reset()
         if (document.getElementById("R8").classList.contains("rebirth-bought")) {
             document.getElementById("P5").classList.replace("points", "points-bought")
             document.getElementById("P8").classList.replace("points", "points-bought")
         }
-        reset_points()
     }
 }
 

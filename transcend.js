@@ -9,7 +9,6 @@ export let t_1_level = new Decimal(0);
 
 export let xp_level = new Decimal(1)
 export let xp = new Decimal(0)
-export let xp_gain = new Decimal(1)
 export let xp_req = new Decimal(0)
 
 export function getTranscendSaveState() {
@@ -48,16 +47,17 @@ export function transcend() {
 export function xp_calc() {
     let gain = new Decimal(1)
     let mult = new Decimal(1)
-    if (document.getElementById("t_4".classList.contains("transcend-bought"))) {
+    if (document.getElementById("t_4").classList.contains("transcend-bought")) {
         gain = gain.plus(3)
     }
+    return gain.times(mult)
 }
 
 export function get_xp() {
-    xp = xp.plus(xp_gain)
+    xp = xp.plus(xp_calc())
     if (xp.gte(xp_req)) {
         xp = new Decimal(0)
-        xp_level = xp_level.plus(xp_calc())
+        xp_level = xp_level.plus(1)
     }
 }
 
@@ -159,15 +159,15 @@ setInterval(() => {
     }
     // xp
     xp_req = xp_formula("req")
-    document.getElementById("xp_gain").textContent = xp_gain
+    document.getElementById("xp_gain").textContent = xp_calc()
     document.getElementById("xp_current").textContent = xp
     document.getElementById("xp_req").textContent = format(xp_req)
     document.getElementById("level").textContent = xp_level
     document.getElementById("xp_p_mult").textContent = format(xp_formula("points"))
     document.getElementById("xp_r_mult").textContent = format(xp_formula("rebirth"))
     document.getElementById("xp_t_mult").textContent = format(xp_formula("transcend"))
-    console.log(t_calcTotal("transcend"))
-console.log(xp_formula("transcend"))
+//    console.log(t_calcTotal("transcend"))
+//console.log(xp_formula("transcend"))
 }, 10);
 
 window.t_points_buy = t_points_buy;
